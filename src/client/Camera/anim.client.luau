@@ -4,23 +4,41 @@ local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera
 
---Bobbing config
-local BOB_FREQ = 10
-local BOB_AMP = 0.05
+-- Nastavení pohupování
+local BOB_FREQ = 12.0 -- Rychlost kmitání (frekvence kroků)
+local BOB_AMP = 0.25 -- Intenzita pohupu (v metrech)
 
-local BOB_Time = 0
+local bobTime = 0.0
 
 RunService.RenderStepped:Connect(function(deltaTime)
-	if not player.Character or not player.Character:FindFirstChild("Humanoid") then
+	local character = player.Character
+	if not character then
 		return
 	end
 
-	local humanoid = player.Character.Humanoid
-	if humanoid.MoveDirection.Magnitude > 0 then
-		BOB_Time += deltaTime * BOB_FREQ
-		local bobOffset = math.sin(BOB_Time) * BOB_AMP
-		camera.CFrame = camera.CFrame * CFrame.new(0, bobOffset, 0)
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local rootPart = character:FindFirstChild("HumanoidRootPart")
+
+	if not humanoid or not rootPart then
+		return
+	end
+
+	-- Zjišťujeme horizontální rychlost hráče (ignorujeme vertikální pohyb Y)
+	local velocity = rootPart.AssemblyLinearVelocity
+	local horizontalVelocity = Vector3.new(velocity.X, 0, velocity.Z).Magnitude
+
+	-- Pohupujeme pouze, pokud se hráč pohybuje po zemi a nepadá/neskáče
+	if horizontalVelocity > 1 and humanoid.FloorMaterial ~= Enum.Material.Air then
+		bobTime += deltaTime * (horizontalVelocity / 16) -- Přizpůsobení podle rychlosti chůze
+
+		-- Výpočet posunu pro Y (nahoru/dolů) a X (do stran s poloviční frekvencí)
+		local offsetY = math.sin(bobTime * BOB_FREQ) * BOB_AMP
+		local offsetX = math.cos(bobTime * BOB_FREQ * 0.5) * (BOB_AMP * 0.5)
+
+		-- Aplikace offsetu na CFrame kamery
+		camera.CFrame = camera.CFrame * CFrame.new(offsetX, offsetY, 0)
 	else
-		BOB_Time = 0 -- Reset bobbing when not moving
+		-- Reset času, když hráč stojí
+		bobTime = 0.0
 	end
 end)

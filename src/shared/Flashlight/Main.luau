@@ -28,10 +28,11 @@ end
 
 function Main.Update(plr: Player, mouse: Mouse)
 	local char = plr.Character or plr.CharacterAdded:Wait()
+	local head = char:FindFirstChild("Head")
 	local flashPrt = char:FindFirstChild("FlashPart")
 	local flashlight = flashPrt and flashPrt:FindFirstChild("FlashLight")
 	if flashPrt then
-		local targetCf = CFrame.lookAt(char.Head.Position, mouse.Hit.Position)
+		local targetCf = CFrame.lookAt(head.Position, mouse.Hit.Position)
 		flashlight.Enabled = Main.Enabled
 		flashPrt.CFrame = flashPrt.CFrame:Lerp(targetCf, 0.9)
 	end
