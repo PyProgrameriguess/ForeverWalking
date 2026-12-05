@@ -4,20 +4,21 @@
     "$className": "DataModel",
 
     "ReplicatedStorage": {
-      "Shared": {
+      "Modules": {
         "$path": "src/shared"
       }
     },
 
     "ServerScriptService": {
-      "Server": {
+      "MainServerScripts": {
         "$path": "src/server"
       }
     },
 
     "StarterPlayer": {
       "StarterPlayerScripts": {
-        "Client": {
+        "$className": "StarterPlayerScripts",
+        "MainLocalScripts": {
           "$path": "src/client"
         }
       }
