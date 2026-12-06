@@ -28,7 +28,7 @@ end
 
 function Main.Update(plr: Player, mouse: Mouse)
 	local char = plr.Character or plr.CharacterAdded:Wait()
-	local head = char:FindFirstChild("Head")
+	local head = char:WaitForChild("Head")
 	local flashPrt = char:FindFirstChild("FlashPart")
 	local flashlight = flashPrt and flashPrt:FindFirstChild("FlashLight")
 	if flashPrt then

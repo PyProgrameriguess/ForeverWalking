@@ -1,7 +1,12 @@
 local main = {}
 
-function main:MoveToPosition(npc, speed)
+function main:MoveToPosition(npc: Model)
 	-- Calculate the direction vector from the N    PC to the target position
+	local hum = npc:FindFirstChildOfClass("Humanoid")
+	if not hum then
+		warn("No Humanoid found in NPC")
+		return
+	end
 	local BasePlateSizeX = workspace.Baseplate.Size.X
 	local BasePlateSizeZ = workspace.Baseplate.Size.Z
 	local posList = {
@@ -10,9 +15,9 @@ function main:MoveToPosition(npc, speed)
 		z = math.random(-BasePlateSizeZ / 2, BasePlateSizeZ / 2),
 	}
 	local targetPosition = Vector3.new(posList.x, 0, posList.z) -- Replace with your desired target position
-	local direction = (targetPosition - npc.Position).Unit
 
 	-- Move the NPC towards the target position at the specified speed
-	npc.Position = npc.Position + direction * speed * game:GetService("RunService").Heartbeat:Wait()
+	hum:MoveTo(targetPosition)
+	hum.MoveToFinished:Wait() -- Wait for the NPC to reach the target position
 end
 return main
