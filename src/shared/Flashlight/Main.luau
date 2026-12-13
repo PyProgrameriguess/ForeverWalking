@@ -1,10 +1,10 @@
 local Main = {}
 
-Main.Brightness = 3
+Main.Brightness = 5
 Main.Color = Color3.fromRGB(255, 255, 255)
 Main.Range = 120
 Main.Shadow = true
-Main.Angle = 60
+Main.Angle = 45
 Main.Enabled = false
 
 function Main.SetUp(plr: Player)
@@ -34,7 +34,7 @@ function Main.Update(plr: Player, mouse: Mouse)
 	if flashPrt then
 		local targetCf = CFrame.lookAt(head.Position, mouse.Hit.Position)
 		flashlight.Enabled = Main.Enabled
-		flashPrt.CFrame = flashPrt.CFrame:Lerp(targetCf, 0.9)
+		flashPrt.CFrame = flashPrt.CFrame:Lerp(targetCf, 1.70)
 	end
 end
 

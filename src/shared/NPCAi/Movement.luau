@@ -10,9 +10,9 @@ function main:MoveToPosition(npc: Model)
 	local BasePlateSizeX = workspace.Baseplate.Size.X
 	local BasePlateSizeZ = workspace.Baseplate.Size.Z
 	local posList = {
-		x = math.random(-BasePlateSizeX - 1, BasePlateSizeX / 2),
+		x = math.random(-BasePlateSizeX - 35, BasePlateSizeX / 2),
 		y = 0,
-		z = math.random(-BasePlateSizeZ / 2, BasePlateSizeZ / 2),
+		z = math.random(-BasePlateSizeZ - 35, BasePlateSizeZ / 2),
 	}
 	local targetPosition = Vector3.new(posList.x, 0, posList.z) -- Replace with your desired target position
 

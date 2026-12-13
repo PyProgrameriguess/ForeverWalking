@@ -11,18 +11,18 @@ Movement.Humanoid = nil :: Humanoid?
 Movement.State = "Walking"
 
 Movement.SpeedPerState = {
-	Walking = 16, -- Standardní rychlost chůze v Robloxu je 16
-	Running = 25,
+	Walking = 7,
+	Running = 16,
 }
 
 Movement.BOB_FQPerState = {
-	Walking = 12.0,
-	Running = 18.0,
+	Walking = 10.0,
+	Running = 13.0,
 }
 
 Movement.BOB_AMPerState = {
-	Walking = 0.25,
-	Running = 0.4,
+	Walking = 0.15,
+	Running = 0.3,
 }
 
 -- Pomocná funkce pro aplikaci hodnot podle aktuálního stavu
