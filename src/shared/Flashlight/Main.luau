@@ -4,7 +4,7 @@ Main.Brightness = 5
 Main.Color = Color3.fromRGB(255, 255, 255)
 Main.Range = 120
 Main.Shadow = true
-Main.Angle = 45
+Main.Angle = 55
 Main.Enabled = false
 
 function Main.SetUp(plr: Player)

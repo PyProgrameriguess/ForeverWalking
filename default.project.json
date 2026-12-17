@@ -4,32 +4,54 @@
     "$className": "DataModel",
 
     "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "$ignoreUnknownInstances": true,
       "Modules": {
         "$path": "src/shared"
       }
     },
 
     "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "$ignoreUnknownInstances": true,
       "MainServerScripts": {
         "$path": "src/server"
       }
     },
 
     "StarterPlayer": {
+      "$className": "StarterPlayer",
       "StarterPlayerScripts": {
         "$className": "StarterPlayerScripts",
+        "$ignoreUnknownInstances": true,
         "MainLocalScripts": {
           "$path": "src/client"
         }
       }
     },
 
+    "StarterPack": {
+      "$className": "StarterPack",
+      "$ignoreUnknownInstances": true,
+      "Gun": {
+        "$className": "Tool",
+        "$ignoreUnknownInstances": true,
+        "Main":{
+          "$path": "StarterPack/Gun/main.client.luau"
+        }
+      }
+    },
+
     "Workspace": {
+      "$className": "Workspace",
+      "$ignoreUnknownInstances": true,
       "$properties": {
         "FilteringEnabled": true
       }
     },
+
     "Lighting": {
+      "$className": "Lighting",
       "$properties": {
         "Ambient": [
           0,
@@ -42,7 +64,10 @@
         "Technology": "Voxel"
       }
     },
+
     "SoundService": {
+      "$className": "SoundService",
+      "$ignoreUnknownInstances": true,
       "$properties": {
         "RespectFilteringEnabled": true
       }
